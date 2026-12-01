@@ -31,8 +31,6 @@ float lastFrame = 0.0f; // время последнего кадра
 
 bool firstMouse = true;
 
-glm::vec3 lightPos(1.2f, 1.0f, 2.0f);
-
 int main()
 {
     if (!glfwInit())
@@ -232,9 +230,12 @@ int main()
     // unsigned int transformLoc = glGetUniformLocation(ourShader.ID, "transform");
     // glUniformMatrix4fv(transformLoc, 1, GL_FALSE, glm::value_ptr(trans));
 
+    glm::vec3 lightPos(1.2f, 1.0f, 2.0f);
+
     while (!glfwWindowShouldClose(window))
     {
         float currentFrame = glfwGetTime();
+        float currentFrameSin = sin(glfwGetTime());
         deltaTime = currentFrame - lastFrame;
         lastFrame = currentFrame;
 
@@ -247,6 +248,8 @@ int main()
         // glBindTexture(GL_TEXTURE_2D, texture1);
         // glActiveTexture(GL_TEXTURE1);
         // glBindTexture(GL_TEXTURE_2D, texture2);
+        // new sight to do something
+        lightPos = glm::vec3(currentFrameSin, currentFrameSin, currentFrameSin);
 
         lightingShader.use();
         lightingShader.setVec3("objectColor", 1.0f, 0.5f, 0.31f);
@@ -279,12 +282,10 @@ int main()
             glDrawArrays(GL_TRIANGLES, 0, 36);
         }
 
-        glm::mat4 model = glm::mat4(1.0f);
-
         lampShader.use();
         lampShader.setMat4("projection", projection);
         lampShader.setMat4("view", view);
-        model = glm::mat4(1.0f);
+        glm::mat4 model = glm::mat4(1.0f);
         model = glm::translate(model, lightPos);
         model = glm::scale(model, glm::vec3(0.2f)); // куб меньшего размера
         lampShader.setMat4("model", model);
