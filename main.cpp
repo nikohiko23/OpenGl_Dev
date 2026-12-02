@@ -251,6 +251,8 @@ int main()
         // new sight to do something
         lightPos = glm::vec3(currentFrameSin, currentFrameSin, currentFrameSin);
 
+        lightPos = glm::vec3(currentFrameSin, currentFrameSin, currentFrameSin);
+
         lightingShader.use();
         lightingShader.setVec3("objectColor", 1.0f, 0.5f, 0.31f);
         lightingShader.setVec3("lightColor", 1.0f, 1.0f, 1.0f);
