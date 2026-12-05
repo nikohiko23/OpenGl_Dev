@@ -5,7 +5,7 @@ set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
 
-# Определяем исходники проекта (используем вашу текущую структуру)
+# Определяем исходники проекта
 set(SOURCES
     main.cpp
     main_shader.cpp
@@ -22,7 +22,7 @@ endif()
 
 add_executable(${PROJECT_NAME} ${SOURCES})
 
-# Подключаем заголовочные файлы точечно к таргету (вместо глобального include_directories)
+# Подключаем заголовочные файлы точечно к таргету
 target_include_directories(${PROJECT_NAME} PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}")
 
 if(WIN32)
@@ -50,6 +50,8 @@ add_custom_command(TARGET ${PROJECT_NAME} POST_BUILD
     COMMAND ${CMAKE_COMMAND} -E copy_if_different
         "${CMAKE_CURRENT_SOURCE_DIR}/Images/Tile.png"
         "${CMAKE_CURRENT_SOURCE_DIR}/Images/Awesomeface.png"
+        "${CMAKE_CURRENT_SOURCE_DIR}/Images/DiffuseMap.png"
+        "${CMAKE_CURRENT_SOURCE_DIR}/Images/BlackAndWhiteMap.png"
         "${CMAKE_CURRENT_SOURCE_DIR}/Shader/colors.vert"
         "${CMAKE_CURRENT_SOURCE_DIR}/Shader/colors.frag"
         "${CMAKE_CURRENT_SOURCE_DIR}/Shader/lamp.frag"
