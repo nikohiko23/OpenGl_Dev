@@ -186,11 +186,13 @@ int main()
     // Загрузка текстур
     unsigned int diffuseMap = loadTexture("DiffuseMap.png");
     unsigned int specularMap = loadTexture("BlackAndWhiteMap.png");
+    unsigned int emissionMap = loadTexture("EmmisionMap.jpg");
 
     glm::vec3 lightPos(1.2f, 1.0f, 2.0f);
     lightingShader.use();
     lightingShader.setInt("material.diffuse", 0);
     lightingShader.setInt("material.specular", 1);
+    lightingShader.setInt("material.emission", 2);
 
     while (!glfwWindowShouldClose(window))
     {
@@ -203,15 +205,11 @@ int main()
 
         glClearColor(0.1f, 0.1f, 0.15f, 1.0f);
         glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
-        // glActiveTexture(GL_TEXTURE1);
-        // glBindTexture(GL_TEXTURE_2D, texture2);
-        //
+
         // new sight to do something
         lightPos = glm::vec3(currentFrameSin, currentFrameSin, currentFrameSin);
 
         lightingShader.use();
-        // lightingShader.setVec3("objectColor", 1.0f, 0.5f, 0.31f);
-        // lightingShader.setVec3("lightColor", 1.0f, 1.0f, 1.0f);
         lightingShader.setVec3("light.position", lightPos);
         lightingShader.setVec3("viewPos", camera.Position);
 
@@ -219,17 +217,17 @@ int main()
         lightingShader.setVec3("light.diffuse", 0.5f, 0.5f, 0.5f);
         lightingShader.setVec3("light.specular", 1.0f, 1.0f, 1.0f);
 
-        // lightingShader.setVec3("material.ambient", 1.0f, 0.5f, 0.31f);
-        // lightingShader.setVec3("material.diffuse", 1.0f, 0.5f, 0.31f);
-        lightingShader.setVec3("material.specular", 0.5f, 0.5f, 0.5f);
+        // lightingShader.setVec3("material.specular", 0.5f, 0.5f, 0.5f);
         lightingShader.setFloat("material.shininess", 32.0f);
 
-        lightingShader.setInt("material.diffuse", 0);
+        // lightingShader.setInt("material.diffuse", 0);
 
         glActiveTexture(GL_TEXTURE0);
         glBindTexture(GL_TEXTURE_2D, diffuseMap);
         glActiveTexture(GL_TEXTURE1);
         glBindTexture(GL_TEXTURE_2D, specularMap);
+        glActiveTexture(GL_TEXTURE2);
+        glBindTexture(GL_TEXTURE_2D, emissionMap);
 
         glm::mat4 projection = glm::perspective(glm::radians(camera.Zoom), (float)SCR_WIDTH / (float)SCR_HEIGHT, 0.1f, 100.0f);
 

@@ -52,6 +52,8 @@ add_custom_command(TARGET ${PROJECT_NAME} POST_BUILD
         "${CMAKE_CURRENT_SOURCE_DIR}/Images/Awesomeface.png"
         "${CMAKE_CURRENT_SOURCE_DIR}/Images/DiffuseMap.png"
         "${CMAKE_CURRENT_SOURCE_DIR}/Images/BlackAndWhiteMap.png"
+        "${CMAKE_CURRENT_SOURCE_DIR}/Images/RgbWoodMap.png"
+        "${CMAKE_CURRENT_SOURCE_DIR}/Images/EmmisionMap.jpg"
         "${CMAKE_CURRENT_SOURCE_DIR}/Shader/colors.vert"
         "${CMAKE_CURRENT_SOURCE_DIR}/Shader/colors.frag"
         "${CMAKE_CURRENT_SOURCE_DIR}/Shader/lamp.frag"
