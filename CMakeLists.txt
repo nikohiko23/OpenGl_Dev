@@ -35,7 +35,10 @@ target_link_libraries(${PROJECT_NAME} PRIVATE OpenGL::GL)
 
 # Подключение GLFW и специфичных флагов для каждой ОС
 if(WIN32)
-    target_link_libraries(${PROJECT_NAME} PRIVATE "D:/OpenGl_Dev/glfw3.lib")
+    target_link_libraries(${PROJECT_NAME} PRIVATE 
+    "D:/OpenGl_Dev/glfw3.lib"
+    "D:/OpenGl_Dev/assimp-vc145-mtd.lib"
+    )
     target_link_options(${PROJECT_NAME} PRIVATE "/NODEFAULTLIB:MSVCRT")
 elseif(APPLE)
     find_package(glfw3 REQUIRED)
