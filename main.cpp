@@ -289,7 +289,7 @@ int main()
         // ourShader.setFloat("mixValue", mixValue);
 
         glBindVertexArray(VAO);
-        // Something new for today and the next day for day for the next day mayby tomorau
+        // Something new for today and the next day for day for the next day mayby tomorau mayby not today
         for (unsigned int i = 0; i < 10; i++)
         {
             glm::mat4 model = glm::mat4(1.0f);
